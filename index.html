@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 社群詐騙辨識系統</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛡️ SCAM DETECTOR</h1>
+    <h2>AI 輔助社群媒體詐騙訊息辨識系統</h2>
+
+    <p>輸入社群媒體訊息，檢查是否具有可疑特徵。</p>
+
+   
+<form method="POST" id="scamForm">
+    <textarea
+        id="messageInput"
+        name="message"
+        placeholder="請輸入社群媒體訊息或網址..."
+        required
+    >{{ message }}</textarea>
+
+    <div class="input-tools">
+        <small id="charCount">0 字</small>
+        <button type="button" id="clearBtn">清空內容</button>
+    </div>
+
+    <button type="submit" id="submitBtn">開始分析</button>
+</form>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    </form>
+
+    {% if result %}
+
+    <div class="result">
+
+        <h2>分析結果</h2>
+
+        <h3>風險等級：{{ result.level }}</h3>
+
+        <p>風險分數：{{ result.score }}</p>
+
+        <h3>可疑原因</h3>
+
+        {% if result.reasons %}
+            <ul>
+            {% for reason in result.reasons %}
+                <li>{{ reason }}</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>目前沒有偵測到明顯可疑特徵。</p>
+        {% endif %}
+
+        <h3>安全建議</h3>
+        <p>{{ result.advice }}</p>
+
+    </div>
+
+    {% endif %}
+
+    <footer>
+        本系統僅提供初步風險提醒，請自行確認訊息來源。
+    </footer>
+
+</div>
+
+<script></script>
+</body>
+</html>
