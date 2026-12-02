@@ -4,83 +4,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI 社群詐騙辨識系統</title>
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <title>AI 社群媒體詐騙辨識系統</title>
+
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
 </head>
-
 <body>
-
 <div class="container">
-
     <h1>🛡️ SCAM DETECTOR</h1>
     <h2>AI 輔助社群媒體詐騙訊息辨識系統</h2>
-
     <p>輸入社群媒體訊息，檢查是否具有可疑特徵。</p>
 
-   
-<form method="POST" id="scamForm">
-    <textarea
-        id="messageInput"
-        name="message"
-        placeholder="請輸入社群媒體訊息或網址..."
-        required
-    >{{ message }}</textarea>
+    <form id="scamForm">
+        <textarea
+            id="messageInput"
+            placeholder="請輸入訊息或網址..."
+            required
+        ></textarea>
 
-    <div class="input-tools">
-        <small id="charCount">0 字</small>
-        <button type="button" id="clearBtn">清空內容</button>
-    </div>
+        <div class="input-tools">
+            <small id="charCount">0 字</small>
+            <button type="button" id="clearBtn">清空內容</button>
+        </div>
 
-    <button type="submit" id="submitBtn">開始分析</button>
-</form>
-
-<script src="{{ url_for('static', filename='script.js') }}"></script>
-
+        <button type="submit" id="submitBtn">開始分析</button>
     </form>
 
-    {% if result %}
-
-    <div class="result">
-
+    <div class="result" id="resultArea" hidden>
         <h2>分析結果</h2>
 
-        <h3>風險等級：{{ result.level }}</h3>
-
-        <p>風險分數：{{ result.score }}</p>
+        <h3>風險等級：<span id="riskLevel"></span></h3>
+        <p>風險分數：<span id="riskScore"></span></p>
 
         <h3>可疑原因</h3>
-
-        {% if result.reasons %}
-            <ul>
-            {% for reason in result.reasons %}
-                <li>{{ reason }}</li>
-            {% endfor %}
-            </ul>
-        {% else %}
-            <p>目前沒有偵測到明顯可疑特徵。</p>
-        {% endif %}
-
-        <h3>安全建議</h3>
-        <p>{{ result.advice }}</p>
+        <ul id="reasonsList"></ul>
 
         <h3>偵測到的網址</h3>
-    {% for url in result.urls %}
-        <p>{{ url }}</p>
-    {% else %}
-        <p>沒有偵測到網址。</p>
-    {% endfor %}
+        <ul id="urlsList"></ul>
 
+        <h3>安全建議</h3>
+        <p id="advice"></p>
+
+        <h3>AI 輔助分析提示</h3>
+        <textarea id="aiPrompt" rows="10" readonly></textarea>
+        <button type="button" id="copyPrompt">複製 AI 分析提示</button>
     </div>
 
-    {% endif %}
-
     <footer>
-        本系統僅提供初步風險提醒，請自行確認訊息來源。
+        本系統僅提供初步風險提醒，分析結果不代表實際詐騙機率。
     </footer>
-
 </div>
-
-<script></script>
 </body>
 </html>
+
+
