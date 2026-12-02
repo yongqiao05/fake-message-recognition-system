@@ -64,6 +64,13 @@
         <h3>安全建議</h3>
         <p>{{ result.advice }}</p>
 
+        <h3>偵測到的網址</h3>
+    {% for url in result.urls %}
+        <p>{{ url }}</p>
+    {% else %}
+        <p>沒有偵測到網址。</p>
+    {% endfor %}
+
     </div>
 
     {% endif %}
